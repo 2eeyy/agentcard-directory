@@ -1,0 +1,1 @@
+{"exports":[{"aliases":["agentcard_directory","directory_concierge"],"front_man":"directory_concierge","manifest":"../agent-manifest.json","network":"agentcard_directory","url":"../agentcard_directory"}],"imports":[],"protocol":"nsdeploy-link/v1"}
