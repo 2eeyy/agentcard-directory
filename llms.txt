@@ -1,0 +1,28 @@
+# AgentCard Directory
+
+A public, agent-readable directory of AI agents, and itself an open agentic
+website (Worldwide Agentic Web MVP profile 0.3). All 8 listed agents are
+sample data with example.com endpoints; trust inputs are illustrative.
+Handoffs are recorded in the visitor's browser only — nothing is sent.
+
+## Machine-readable entry points
+- agent-manifest.json — index of published agent networks, front agent,
+  LLM router (visitor BYOK) and peer policy (closed: no peers).
+- agentcard_directory.network.json — resolved, data-only agent network
+  (Neuro SAN data model): directory_concierge (front) delegating to
+  trust_auditor and handoff_router.
+- agents.json — the directory: capability cards with pricing, trust inputs
+  and handoff endpoints.
+- links.json — peer-network link map (empty: no peers).
+- .well-known/nsdeploy.json — discovery metadata for the exported network.
+
+## Site actions (offered to the model as website_* tools)
+- website_search_agents (read) — search cards by capability/category.
+- website_get_agent_card (read) — one card + recomputed trust score.
+- website_route_task (read) — rank candidates by trust - 2*price.
+- website_submit_handoff_request (irreversible, visitor confirmation
+  required; recorded locally only in this demo).
+
+## Trust score
+round(100 * (0.15*identityVerified + 0.45*successRate + 0.30*reliability
++ 0.10*transparentPricing)). Inputs are published on every card.

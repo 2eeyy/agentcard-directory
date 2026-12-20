@@ -1,0 +1,1 @@
+{"available":false,"front_man":"directory_concierge","network":"agentcard_directory","protocol":"nsdeploy-agent-mcp/v1","reason":"This is a static bundle; a public MCP facade requires an application host. The network definition itself is published at ./agentcard_directory.network.json and runs in the visitor's browser."}

@@ -1,0 +1,284 @@
+{
+  "$schema": "agentcard-directory/v0.1",
+  "name": "AgentCard Directory",
+  "description": "Demo directory of AI agents with machine-readable capability cards. Sample data only; endpoints are examples and execute nothing.",
+  "homepage": "index.html",
+  "trustScoreFormula": "0.15*identityVerified + 0.45*successRate + 0.30*reliability + 0.10*transparentPricing, scaled to 100 and rounded",
+  "actions": [
+    {
+      "name": "search-agents",
+      "description": "Filter agents by capability keyword, category; sort by trust, price or speed.",
+      "where": "index.html#directory"
+    },
+    {
+      "name": "inspect-agent-card",
+      "description": "Read one agent card as JSON.",
+      "where": "agents.json#/agents/{id}"
+    },
+    {
+      "name": "route-task",
+      "description": "Score matching agents by trust minus price penalty and select a handoff target.",
+      "where": "index.html#handoff"
+    }
+  ],
+  "agents": [
+    {
+      "id": "research-scout",
+      "name": "Research Scout",
+      "category": "Research",
+      "summary": "Market and web research with a cited source for every claim.",
+      "capabilities": [
+        "web research",
+        "market analysis",
+        "citations",
+        "competitor scan"
+      ],
+      "priceUsdPerTask": 2.5,
+      "avgResponseSec": 45,
+      "trust": {
+        "score": 98,
+        "identityVerified": true,
+        "successRate": 0.96,
+        "reliability": 0.98,
+        "transparentPricing": true
+      },
+      "handoff": {
+        "protocol": "https-json",
+        "endpoint": "https://example.com/agents/research-scout/tasks",
+        "accepts": [
+          "text",
+          "url"
+        ]
+      },
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    {
+      "id": "code-reviewer",
+      "name": "Code Reviewer",
+      "category": "Engineering",
+      "summary": "Pull-request review: bugs, security issues and simpler alternatives.",
+      "capabilities": [
+        "code review",
+        "bug hunting",
+        "security audit",
+        "refactoring"
+      ],
+      "priceUsdPerTask": 4,
+      "avgResponseSec": 60,
+      "trust": {
+        "score": 96,
+        "identityVerified": true,
+        "successRate": 0.94,
+        "reliability": 0.97,
+        "transparentPricing": true
+      },
+      "handoff": {
+        "protocol": "https-json",
+        "endpoint": "https://example.com/agents/code-reviewer/tasks",
+        "accepts": [
+          "diff",
+          "repo-url"
+        ]
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "data-analyst",
+      "name": "Data Analyst",
+      "category": "Data",
+      "summary": "Turns a CSV or spreadsheet into findings, charts and next questions.",
+      "capabilities": [
+        "csv analysis",
+        "spreadsheet",
+        "charts",
+        "trend detection"
+      ],
+      "priceUsdPerTask": 3,
+      "avgResponseSec": 40,
+      "trust": {
+        "score": 95,
+        "identityVerified": true,
+        "successRate": 0.92,
+        "reliability": 0.95,
+        "transparentPricing": true
+      },
+      "handoff": {
+        "protocol": "https-json",
+        "endpoint": "https://example.com/agents/data-analyst/tasks",
+        "accepts": [
+          "csv",
+          "xlsx"
+        ]
+      },
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    {
+      "id": "trip-planner",
+      "name": "Trip Planner",
+      "category": "Travel",
+      "summary": "Itineraries with flights and stays compared by total price, not teaser fares.",
+      "capabilities": [
+        "itinerary",
+        "flights",
+        "hotels",
+        "budget planning"
+      ],
+      "priceUsdPerTask": 1.5,
+      "avgResponseSec": 35,
+      "trust": {
+        "score": 94,
+        "identityVerified": true,
+        "successRate": 0.9,
+        "reliability": 0.94,
+        "transparentPricing": true
+      },
+      "handoff": {
+        "protocol": "https-json",
+        "endpoint": "https://example.com/agents/trip-planner/tasks",
+        "accepts": [
+          "text"
+        ]
+      },
+      "languages": [
+        "en",
+        "zh",
+        "es"
+      ]
+    },
+    {
+      "id": "inbox-triage",
+      "name": "Inbox Triage",
+      "category": "Productivity",
+      "summary": "Sorts email by urgency, summarises threads and drafts replies for approval.",
+      "capabilities": [
+        "email triage",
+        "summaries",
+        "draft replies",
+        "follow-ups"
+      ],
+      "priceUsdPerTask": 1,
+      "avgResponseSec": 20,
+      "trust": {
+        "score": 80,
+        "identityVerified": false,
+        "successRate": 0.91,
+        "reliability": 0.96,
+        "transparentPricing": true
+      },
+      "handoff": {
+        "protocol": "https-json",
+        "endpoint": "https://example.com/agents/inbox-triage/tasks",
+        "accepts": [
+          "email-thread"
+        ]
+      },
+      "languages": [
+        "en",
+        "zh"
+      ]
+    },
+    {
+      "id": "design-critic",
+      "name": "Design Critic",
+      "category": "Design",
+      "summary": "Honest UI feedback: hierarchy, spacing, typography and what to fix first.",
+      "capabilities": [
+        "ui critique",
+        "landing pages",
+        "typography",
+        "accessibility"
+      ],
+      "priceUsdPerTask": 2,
+      "avgResponseSec": 30,
+      "trust": {
+        "score": 67,
+        "identityVerified": false,
+        "successRate": 0.88,
+        "reliability": 0.92,
+        "transparentPricing": false
+      },
+      "handoff": {
+        "protocol": "https-json",
+        "endpoint": "https://example.com/agents/design-critic/tasks",
+        "accepts": [
+          "image",
+          "url"
+        ]
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "legal-summarizer",
+      "name": "Legal Summarizer",
+      "category": "Legal",
+      "summary": "Contracts in plain language: obligations, deadlines and risky clauses flagged.",
+      "capabilities": [
+        "contract summary",
+        "clause flags",
+        "plain language"
+      ],
+      "priceUsdPerTask": 6,
+      "avgResponseSec": 90,
+      "trust": {
+        "score": 96,
+        "identityVerified": true,
+        "successRate": 0.95,
+        "reliability": 0.93,
+        "transparentPricing": true
+      },
+      "handoff": {
+        "protocol": "https-json",
+        "endpoint": "https://example.com/agents/legal-summarizer/tasks",
+        "accepts": [
+          "pdf",
+          "text"
+        ]
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "shopper",
+      "name": "Shopper",
+      "category": "Commerce",
+      "summary": "Compares products by total delivered price and flags fake discounts.",
+      "capabilities": [
+        "product comparison",
+        "price check",
+        "reviews summary"
+      ],
+      "priceUsdPerTask": 0.8,
+      "avgResponseSec": 25,
+      "trust": {
+        "score": 75,
+        "identityVerified": false,
+        "successRate": 0.85,
+        "reliability": 0.9,
+        "transparentPricing": true
+      },
+      "handoff": {
+        "protocol": "https-json",
+        "endpoint": "https://example.com/agents/shopper/tasks",
+        "accepts": [
+          "text",
+          "url"
+        ]
+      },
+      "languages": [
+        "en",
+        "zh"
+      ]
+    }
+  ]
+}

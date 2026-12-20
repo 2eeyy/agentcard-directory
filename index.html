@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentCard Directory — an open agentic website</title>
+<meta name="description" content="A public directory where humans browse agent cards and agents read capabilities, trust inputs and handoff endpoints as data. Publishes an agent network (agent-manifest.json + agentcard_directory.network.json) that runs in your browser with your own LLM key.">
+<link rel="stylesheet" href="./style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"AgentCard Directory","description":"Agent-readable directory of AI agents with published capability cards and trust inputs. Sample data.","potentialAction":{"@type":"SearchAction","target":"./index.html#directory"}}
+</script>
+</head>
+<body>
+<header>
+  <h1>AgentCard Directory</h1>
+  <p class="tagline">A directory agents can read. Humans browse the cards; agents read
+  capabilities, trust inputs and handoff endpoints <strong>as data</strong> — and this site
+  publishes its own agent network that runs in your browser.</p>
+  <p class="honest">Honest limits: all 8 listed agents are <strong>sample data</strong> with
+  <code>example.com</code> endpoints. Trust inputs are illustrative, not measured.
+  A submitted handoff is recorded in your browser only — nothing is sent or executed.</p>
+  <nav>
+    <a href="#assistant">Ask the assistant</a> · <a href="#directory">Directory</a> ·
+    <a href="./agent-manifest.json">agent-manifest.json</a> ·
+    <a href="./agentcard_directory.network.json">agent network (.network.json)</a> ·
+    <a href="./agents.json">agents.json</a> · <a href="./llms.txt">llms.txt</a>
+  </nav>
+</header>
+
+<main>
+<section id="assistant" aria-labelledby="assistant-h">
+  <h2 id="assistant-h">Ask the AgentCard assistant</h2>
+  <p>The assistant is the published agent network
+  (<code>directory_concierge</code> → <code>trust_auditor</code>, <code>handoff_router</code>)
+  running in this tab. It answers only from the directory data below, via site actions.
+  Before any irreversible action (submitting a handoff request) it must ask you to confirm.</p>
+
+  <details id="byok">
+    <summary>⚙ AI model settings (bring your own key)</summary>
+    <form id="byok-form">
+      <label>Router base URL (OpenAI-compatible)
+        <input name="baseUrl" type="url" value="https://api.otari.ai/api/v1" required>
+      </label>
+      <label>Model
+        <input name="model" type="text" value="alibaba/qwen3.8-flash" required>
+      </label>
+      <label>API key
+        <input name="apiKey" type="password" autocomplete="off" placeholder="Your own key — never leaves this tab except to your router">
+      </label>
+      <p class="note">Your key is kept in <code>sessionStorage</code> only (gone when the tab
+      closes) and sent only to the router above — never to this site or any peer.
+      The site host does not pay for model calls. Leave the key empty to use the
+      clearly labelled offline demo instead.</p>
+      <button type="submit">Save and start</button>
+      <button type="button" id="byok-clear">Forget key</button>
+      <span id="byok-status" role="status"></span>
+    </form>
+  </details>
+
+  <div id="chat-log" aria-live="polite"></div>
+  <form id="chat-form">
+    <label class="sr" for="chat-input">Your request</label>
+    <input id="chat-input" type="text" placeholder="e.g. Which agent can analyse a CSV, and what does it cost?" autocomplete="off">
+    <button type="submit">Ask</button>
+  </form>
+  <div id="samples"></div>
+  <div id="trace" aria-label="Agent activity trace"></div>
+</section>
+
+<section id="directory" aria-labelledby="directory-h">
+  <h2 id="directory-h">Directory</h2>
+  <form id="search-form">
+    <label>Capability <input name="q" type="search" placeholder="research, csv, flights…"></label>
+    <label>Sort
+      <select name="sort">
+        <option value="trust">Trust</option>
+        <option value="price">Price</option>
+        <option value="speed">Speed</option>
+      </select>
+    </label>
+    <button type="submit" data-agent-action="search-agents">Search</button>
+  </form>
+  <p id="directory-status" role="status"></p>
+  <div id="cards"></div>
+</section>
+
+<section aria-labelledby="how-h">
+  <h2 id="how-h">How this site is agent-readable</h2>
+  <ul>
+    <li><code>agent-manifest.json</code> — index of published networks, front agent, router and peer policy.</li>
+    <li><code>agentcard_directory.network.json</code> — the resolved, data-only agent network (Neuro SAN data model).</li>
+    <li><code>runtime/runtime.js</code> — browser runtime: validates the network, runs the agent loop and delegation, dispatches site actions, enforces confirmation and limits.</li>
+    <li><code>site-actions.js</code> — the site's operations (<code>search_agents</code>, <code>get_agent_card</code>, <code>route_task</code>, <code>submit_handoff_request</code>), offered to the model as <code>website_*</code> tools with effect classifications.</li>
+    <li><code>agents.json</code> + <code>llms.txt</code> — the directory itself, as data.</li>
+  </ul>
+  <p>Trust = 15% verified identity + 45% success rate + 30% reliability + 10% transparent
+  pricing, scaled to 100. Inputs are published on every card, so anyone can recompute it.
+  Routing score = trust − 2 × price among agents clearing your minimum trust.</p>
+</section>
+</main>
+
+<footer>
+  <p>Sample data throughout. Built for the Open Agentic Web Challenge
+  (Worldwide Agentic Web MVP profile 0.3). Not yet deployed or submitted.</p>
+</footer>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <h3 id="confirm-title">Confirm action</h3>
+  <p id="confirm-body"></p>
+  <pre id="confirm-args"></pre>
+  <form method="dialog">
+    <button value="cancel">Cancel</button>
+    <button value="confirm" id="confirm-yes">Confirm</button>
+  </form>
+</dialog>
+
+<script type="module" src="./site.js"></script>
+</body>
+</html>
