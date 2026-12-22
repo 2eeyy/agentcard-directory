@@ -12,8 +12,8 @@ Built for the **Open Agentic Web Challenge** (Cognizant, Devpost) against the
 > **Honest limits.** All 8 listed agents are **sample data** with
 > `example.com` endpoints; trust inputs are illustrative, not measured.
 > Submitting a handoff request records it in the visitor's browser only —
-> nothing is sent or executed. This copy is **local only**: not deployed,
-> not published, not submitted.
+> nothing is sent or executed. Live at
+> https://2eeyy.github.io/agentcard-directory/
 
 ## Run it locally
 
